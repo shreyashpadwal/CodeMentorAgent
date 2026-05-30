@@ -1,0 +1,256 @@
+/* App.module.css */
+
+/* ── Root wrapper ────────────────────────────────────────── */
+.app {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  width: 100vw;
+  overflow: hidden;
+  background: var(--bg-root);
+  /* Subtle dot-grid background */
+  background-image: radial-gradient(
+    rgba(255, 255, 255, 0.035) 1px,
+    transparent 1px
+  );
+  background-size: 28px 28px;
+}
+
+/* ── Header ──────────────────────────────────────────────── */
+.header {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 24px;
+  height: 56px;
+  background: rgba(8, 8, 16, 0.85);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border-subtle);
+  z-index: 10;
+  position: relative;
+}
+
+/* Accent line at very top */
+.header::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 2px;
+  background: var(--accent-gradient);
+  border-radius: 0 0 2px 2px;
+  opacity: 0.8;
+}
+
+/* ── Logo ─────────────────────────────────────────────────── */
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  user-select: none;
+}
+
+.logoIcon {
+  font-size: 22px;
+  line-height: 1;
+  filter: drop-shadow(0 0 8px rgba(99, 102, 241, 0.5));
+  animation: glow 3s ease infinite;
+}
+
+.logoText {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: -0.01em;
+}
+
+.logoBadge {
+  padding: 2px 8px;
+  border-radius: 99px;
+  background: var(--accent-gradient);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* ── Header right ─────────────────────────────────────────── */
+.headerMeta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.analysing {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  color: var(--accent-from);
+  font-weight: 500;
+  animation: pulse 1.2s ease infinite;
+}
+
+.miniSpinner {
+  width: 12px;
+  height: 12px;
+  border: 2px solid rgba(99, 102, 241, 0.3);
+  border-top-color: var(--accent-from);
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+  flex-shrink: 0;
+}
+
+.sessionChip {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border-subtle);
+  border-radius: 99px;
+  cursor: default;
+}
+
+.sessionDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--success);
+  box-shadow: 0 0 6px var(--success);
+  flex-shrink: 0;
+  animation: pulse 3s ease infinite;
+}
+
+.sessionLabel {
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.sessionId {
+  font-size: 11px;
+  font-family: var(--font-mono);
+  color: var(--text-secondary);
+}
+
+/* ── Main two-column layout ──────────────────────────────── */
+.main {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 55% 1fr;
+  gap: 16px;
+  padding: 16px;
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* ── Editor column ───────────────────────────────────────── */
+.editorCol {
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── Output column ───────────────────────────────────────── */
+.outputCol {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-height: 0;
+  overflow-y: auto;
+  padding-right: 2px;  /* breathing room for scrollbar */
+}
+
+/* OutputPanel should fill space; HintPanel stacks below */
+.outputCol > :first-child {
+  flex: 1;
+  min-height: 0;
+}
+
+/* ── Full-screen loading overlay ─────────────────────────── */
+.loadingOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(8, 8, 16, 0.72);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  animation: fadeSlideIn 0.2s ease both;
+}
+
+.overlayCard {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  padding: 36px 48px;
+  background: rgba(15, 15, 30, 0.95);
+  border: 1px solid var(--border-normal);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-lg), 0 0 60px rgba(99, 102, 241, 0.12);
+  text-align: center;
+  min-width: 300px;
+}
+
+.overlaySpinner {
+  width: 44px;
+  height: 44px;
+  border: 3px solid rgba(99, 102, 241, 0.20);
+  border-top-color: var(--accent-from);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+.overlayTitle {
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.overlayDesc {
+  font-size: 13px;
+  color: var(--text-muted);
+  max-width: 260px;
+  line-height: 1.5;
+}
+
+.overlaySteps {
+  display: flex;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.overlayStep {
+  padding: 4px 10px;
+  border-radius: 99px;
+  background: rgba(99, 102, 241, 0.10);
+  border: 1px solid rgba(99, 102, 241, 0.20);
+  color: var(--accent-from);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  animation: pulse 1.4s ease infinite both;
+}
+
+/* ── Responsive: stack on narrow screens ─────────────────── */
+@media (max-width: 880px) {
+  .main {
+    grid-template-columns: 1fr;
+    grid-template-rows: 50vh 1fr;
+    overflow-y: auto;
+  }
+
+  body { overflow: auto; }
+
+  .outputCol {
+    overflow-y: visible;
+  }
+}

@@ -1,0 +1,42 @@
+# ============================================================
+# Code Mentor Agent — Backend Dependencies
+# Python 3.11+ required
+# Install with: pip install -r requirements.txt
+# ============================================================
+
+# --- Web Framework ---
+fastapi==0.115.6
+uvicorn[standard]==0.32.1
+
+# --- LangGraph / LangChain Orchestration ---
+langgraph==0.2.60
+langchain-core==0.3.28
+langsmith==0.2.3
+
+# --- LLM Provider (Groq) ---
+groq==0.13.0
+
+# --- Code Execution (Judge0 via HTTP) ---
+httpx==0.28.1
+
+# --- Vector Database ---
+faiss-cpu==1.9.0.post1
+
+# --- Embeddings ---
+sentence-transformers==3.3.1
+
+# --- Data Validation ---
+pydantic==2.10.4
+pydantic-settings==2.7.0
+
+# --- Database (SQLite ORM + async driver) ---
+sqlalchemy==2.0.36
+aiosqlite==0.20.0
+
+# --- Environment Variables ---
+python-dotenv==1.0.1
+
+# --- Utilities ---
+numpy==1.26.4
+aiofiles==24.1.0
+python-multipart==0.0.20

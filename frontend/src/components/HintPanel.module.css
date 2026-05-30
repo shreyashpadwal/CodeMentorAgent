@@ -1,0 +1,209 @@
+/* HintPanel.module.css */
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 18px;
+  background: rgba(99, 102, 241, 0.04);
+  border: 1px solid rgba(99, 102, 241, 0.20);
+  border-radius: var(--radius-lg);
+  animation: fadeSlideIn 0.3s ease both;
+}
+
+/* ── Header ─────────────────────────────────────────────── */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.headerLeft {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.headerIcon { font-size: 18px; line-height: 1; }
+
+.headerTitle {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  letter-spacing: 0.02em;
+}
+
+.progress {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.progressText {
+  font-size: 11px;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.progressBar {
+  display: flex;
+  gap: 5px;
+}
+
+.progressDot {
+  width: 24px;
+  height: 4px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.10);
+  transition: background var(--transition-base);
+}
+
+.progressDotFilled {
+  background: var(--accent-gradient);
+  box-shadow: 0 0 6px var(--accent-glow);
+}
+
+/* ── Hint list ───────────────────────────────────────────── */
+.hintList {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* ── Hint card ───────────────────────────────────────────── */
+.hintCard {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px;
+  border-radius: var(--radius-md);
+  border: 1px solid transparent;
+  transition: all var(--transition-base);
+}
+
+.revealed {
+  background: rgba(99, 102, 241, 0.08);
+  border-color: rgba(99, 102, 241, 0.20);
+  animation: fadeSlideIn 0.3s ease both;
+}
+
+.locked {
+  background: rgba(255, 255, 255, 0.02);
+  border-color: var(--border-subtle);
+  opacity: 0.7;
+}
+
+.nextToReveal {
+  opacity: 1;
+  border-color: rgba(99, 102, 241, 0.25);
+  background: rgba(99, 102, 241, 0.05);
+}
+
+/* ── Hint number badge ───────────────────────────────────── */
+.hintNum {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  flex-shrink: 0;
+  line-height: 1;
+  transition: all var(--transition-base);
+}
+
+.hintNumActive {
+  background: rgba(99, 102, 241, 0.15);
+  border-color: rgba(99, 102, 241, 0.35);
+  box-shadow: 0 0 10px rgba(99, 102, 241, 0.20);
+}
+
+/* ── Hint body ───────────────────────────────────────────── */
+.hintBody {
+  flex: 1;
+  min-width: 0;
+}
+
+.hintLabel {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+}
+
+.revealedTag {
+  padding: 1px 6px;
+  border-radius: 99px;
+  background: rgba(16, 185, 129, 0.12);
+  color: var(--success);
+  font-size: 10px;
+  font-weight: 500;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.hintText {
+  font-size: 13px;
+  color: var(--text-primary);
+  line-height: 1.7;
+}
+
+.lockedText {
+  font-size: 12px;
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+/* ── Reveal button ───────────────────────────────────────── */
+.revealBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  background: var(--accent-gradient);
+  border: none;
+  border-radius: var(--radius-sm);
+  color: #fff;
+  cursor: pointer;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  transition: all var(--transition-base);
+  box-shadow: 0 2px 10px var(--accent-glow);
+}
+
+.revealBtn:hover {
+  filter: brightness(1.10);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 16px var(--accent-glow);
+}
+
+.revealBtn:active {
+  transform: translateY(0);
+}
+
+.revealIcon { font-size: 14px; }
+
+/* ── All revealed banner ─────────────────────────────────── */
+.allRevealedBanner {
+  padding: 10px 14px;
+  background: var(--success-bg);
+  border: 1px solid var(--success-border);
+  border-radius: var(--radius-md);
+  color: var(--success);
+  font-size: 13px;
+  font-weight: 500;
+  text-align: center;
+  animation: fadeSlideIn 0.3s ease both;
+}

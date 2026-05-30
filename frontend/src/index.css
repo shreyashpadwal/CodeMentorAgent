@@ -1,0 +1,144 @@
+/* =========================================================
+   index.css — Global design system for Code Mentor Agent
+   ========================================================= */
+
+/* ── Google Fonts fallback (loaded via index.html) ──────── */
+:root {
+  /* Palette */
+  --bg-root:           #080810;
+  --bg-surface:        #0f0f1e;
+  --bg-glass:          rgba(255, 255, 255, 0.04);
+  --bg-glass-hover:    rgba(255, 255, 255, 0.07);
+  --bg-glass-active:   rgba(255, 255, 255, 0.10);
+
+  --border-subtle:     rgba(255, 255, 255, 0.07);
+  --border-normal:     rgba(255, 255, 255, 0.12);
+  --border-strong:     rgba(255, 255, 255, 0.20);
+
+  /* Accent — indigo → violet gradient */
+  --accent-from:       #6366f1;
+  --accent-to:         #8b5cf6;
+  --accent-gradient:   linear-gradient(135deg, #6366f1, #8b5cf6);
+  --accent-glow:       rgba(99, 102, 241, 0.35);
+
+  /* Semantic colours */
+  --success:           #10b981;
+  --success-bg:        rgba(16, 185, 129, 0.12);
+  --success-border:    rgba(16, 185, 129, 0.30);
+
+  --error:             #ef4444;
+  --error-bg:          rgba(239, 68, 68, 0.12);
+  --error-border:      rgba(239, 68, 68, 0.30);
+
+  --warning:           #f59e0b;
+  --warning-bg:        rgba(245, 158, 11, 0.12);
+  --warning-border:    rgba(245, 158, 11, 0.30);
+
+  --info:              #38bdf8;
+  --info-bg:           rgba(56, 189, 248, 0.10);
+
+  /* Typography */
+  --font-sans:         'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono:         'JetBrains Mono', 'Fira Code', monospace;
+
+  --text-primary:      #f1f5f9;
+  --text-secondary:    #94a3b8;
+  --text-muted:        #475569;
+  --text-disabled:     #334155;
+
+  /* Radii */
+  --radius-sm:         6px;
+  --radius-md:         10px;
+  --radius-lg:         16px;
+  --radius-xl:         22px;
+
+  /* Shadows */
+  --shadow-sm:         0 2px 8px rgba(0, 0, 0, 0.4);
+  --shadow-md:         0 4px 20px rgba(0, 0, 0, 0.5);
+  --shadow-lg:         0 8px 40px rgba(0, 0, 0, 0.6);
+  --shadow-accent:     0 8px 32px rgba(99, 102, 241, 0.3);
+
+  /* Transitions */
+  --transition-fast:   150ms ease;
+  --transition-base:   220ms ease;
+  --transition-slow:   350ms ease;
+}
+
+/* ── Reset ───────────────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body, #root {
+  height: 100%;
+  width: 100%;
+}
+
+body {
+  background-color: var(--bg-root);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow: hidden;
+}
+
+/* ── Scrollbars ─────────────────────────────────────────── */
+::-webkit-scrollbar              { width: 6px; height: 6px; }
+::-webkit-scrollbar-track        { background: transparent; }
+::-webkit-scrollbar-thumb        { background: rgba(255,255,255,0.12); border-radius: 99px; }
+::-webkit-scrollbar-thumb:hover  { background: rgba(255,255,255,0.22); }
+
+/* ── Typography helpers ─────────────────────────────────── */
+.mono { font-family: var(--font-mono); }
+
+/* ── Animations ─────────────────────────────────────────── */
+@keyframes fadeSlideIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0);    }
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.45; }
+}
+
+@keyframes shimmer {
+  0%   { background-position: -400% 0; }
+  100% { background-position:  400% 0; }
+}
+
+@keyframes glow {
+  0%, 100% { box-shadow: 0 0 12px var(--accent-glow); }
+  50%       { box-shadow: 0 0 28px var(--accent-glow); }
+}
+
+/* ── Utility classes ────────────────────────────────────── */
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    rgba(255,255,255,0.04) 25%,
+    rgba(255,255,255,0.09) 50%,
+    rgba(255,255,255,0.04) 75%
+  );
+  background-size: 400% 100%;
+  animation: shimmer 1.6s ease infinite;
+  border-radius: var(--radius-sm);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0,0,0,0);
+  white-space: nowrap;
+}
